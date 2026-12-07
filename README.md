@@ -1,16 +1,66 @@
-## Hi there 👋
+# SilentSift
 
-<!--
-**silentsift/silentsift** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+**Free, browser-based DFIR and malware triage toolkit. 28 tools. Nothing is uploaded.**
 
-Here are some ideas to get you started:
+Website: https://silentsift.com/en/  |  Turkish: https://silentsift.com/  |  German: https://silentsift.com/de/
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+SilentSift lets incident responders and analysts inspect logs, captures and suspicious files directly in the browser. File parsing runs locally with WebAssembly and Web Workers, so evidence files never leave your machine. No signup, no installation.
+
+## Why SilentSift
+
+- **Zero upload:** file-parsing modules run client-side, strict CSP (`connect-src 'self'`) blocks outbound transfers, verifiable in DevTools, Network tab.
+- **No account, no tracking:** open a tool, drop a file, export a report, close the tab.
+- **One place for triage:** network, endpoint, malware, threat intel and disk tools in one interface.
+- **Three languages:** English, Turkish and German.
+
+## Tools
+
+**Network and logs**
+- PCAP / PCAPNG analyzer
+- Email header analyzer
+- Web server and firewall log analyzer
+
+**System and device artifacts**
+- Windows EVTX log parser
+- Prefetch and Amcache parser
+- Windows Registry hive viewer
+- SQLite viewer
+- Browser history forensics
+- LNK and Jump List parser
+
+**Malware analysis**
+- Base64 and Hex decoder
+- PE and APK static analyzer
+- YARA rule scanner
+- Office macro and PDF analyzer
+- PowerShell decoder and analyzer
+- EXE and DLL static analyzer
+
+**Threat intel and IOC**
+- Bulk IOC extractor (defang / refang)
+- IOC reputation lookup
+- Passive DNS and SSL certificate history
+- Threat hunting query generator (KQL, SPL, Sigma)
+- IOC relationship graph
+- URL and phishing analyzer
+- Certificate and CSR decoder (X.509)
+- JWT decoder and security analyzer
+
+**Disk image and file analysis**
+- File hash calculator (SHA-256 / MD5)
+- File signature (magic bytes) and carving tool
+- EXIF and file metadata viewer
+- Keyword and regex search
+- Disk image explorer (NTFS)
+
+## Feedback
+
+Working analysts, feedback is very welcome, especially on parser edge cases (large EVTX/PCAP files, specific Registry keys) and on formats you would like to see next. Open an issue in this repository.
+
+## Note
+
+Some tools (email DNS checks, reputation lookup, certificate history, URL analysis) make external queries through our server. Local file parsing never uploads your files.
+
+## License
+
+The site is free to use. Source code is not published.
